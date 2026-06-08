@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Question For You 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #fff0f5;
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating hearts background */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .heart-float {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.5rem;
+      animation: floatUp linear infinite;
+      opacity: 0.15;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+      50%  { opacity: 0.25; }
+      100% { transform: translateY(-110vh) rotate(30deg); opacity: 0; }
+    }
+
+    /* Main card */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: #fff;
+      border-radius: 32px;
+      padding: 56px 48px 48px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(255, 100, 140, 0.18);
+      transition: opacity 0.4s;
+    }
+
+    .emoji-big {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 16px;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      color: #e63c6c;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #b06080;
+      font-size: 1rem;
+      margin-bottom: 40px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      transition: transform 0.15s, box-shadow 0.15s;
+      line-height: 1;
+    }
+    .btn:hover { transform: scale(1.07); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff6b9d, #e63c6c);
+      color: #fff;
+      font-size: 1.2rem;
+      padding: 18px 44px;
+      box-shadow: 0 8px 24px rgba(230, 60, 108, 0.35);
+    }
+
+    .btn-no {
+      background: #ffe4ee;
+      color: #e63c6c;
+      font-size: 1.2rem;
+      padding: 18px 44px;
+      box-shadow: 0 4px 12px rgba(230, 60, 108, 0.12);
+      transform-origin: center center;
+      position: relative;
+      z-index: 20;
+    }
+
+    /* Floating Yes button that appears when No grows */
+    .yes-float {
+      display: none;
+      position: fixed;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: linear-gradient(135deg, #ff6b9d, #e63c6c);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      padding: 20px 56px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(230, 60, 108, 0.5);
+      animation: floatBounce 1s ease-in-out infinite;
+    }
+    .yes-float.visible { display: block; }
+    @keyframes floatBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    /* YES screen */
+    .yes-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(160deg, #ff6b9d 0%, #e63c6c 60%, #c0134a 100%);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 32px;
+      animation: fadeIn 0.6s ease;
+    }
+    .yes-screen.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .yes-emoji {
+      font-size: 6rem;
+      margin-bottom: 24px;
+      animation: heartBeat 0.8s ease infinite;
+    }
+    @keyframes heartBeat {
+      0%,100% { transform: scale(1); }
+      14%     { transform: scale(1.2); }
+      28%     { transform: scale(1); }
+      42%     { transform: scale(1.15); }
+      70%     { transform: scale(1); }
+    }
+
+    .yes-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      margin-bottom: 16px;
+    }
+
+    .yes-sub {
+      color: rgba(255,255,255,0.85);
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      font-weight: 600;
+    }
+
+    /* NO button overlay */
+    .no-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(255, 228, 238, 0.0);
+      pointer-events: none;
+    }
+    .no-overlay.active {
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Falling confetti on yes */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+      z-index: 110;
+      pointer-events: none;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts background -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Main question card -->
+  <div class="card" id="questionCard">
+    <span class="emoji-big">💝</span>
+    <h1>Do you love me?</h1>
+    <p class="subtitle">Think carefully before you answer… 👀</p>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="onYes()">Yes 💕</button>
+      <button class="btn btn-no" id="noBtn" onclick="onNo()">No 😢</button>
+    </div>
+  </div>
+
+  <!-- Floating Yes button (shown when No grows) -->
+  <button class="yes-float" id="yesFloat" onclick="onYes()">Yes 💕</button>
+
+  <!-- YES screen -->
+  <div class="yes-screen" id="yesScreen">
+    <div class="yes-emoji">💗</div>
+    <div class="yes-title">I Love You Mami! 😍</div>
+    <p class="yes-sub">You just made me the happiest person alive 🥹✨</p>
+  </div>
+
+  <script>
+    let noScale = 1;
+    const noBtn = document.getElementById('noBtn');
+
+    // Generate floating hearts
+    const bg = document.getElementById('heartsBg');
+    const emojis = ['❤️','💕','💖','💗','💓','🩷','💞','💝'];
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement('span');
+      h.classList.add('heart-float');
+      h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      h.style.left = Math.random() * 100 + '%';
+      h.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      const dur = 6 + Math.random() * 8;
+      h.style.animationDuration = dur + 's';
+      h.style.animationDelay = -(Math.random() * dur) + 's';
+      bg.appendChild(h);
+    }
+
+    function onNo() {
+      noScale += 0.55;
+      noBtn.style.transform = `scale(${noScale})`;
+      noBtn.style.zIndex = 20 + noScale * 10;
+      noBtn.textContent = pickNoText(noScale);
+
+      // Show the floating Yes button as soon as No is pressed
+      document.getElementById('yesFloat').classList.add('visible');
+
+      // After a big enough scale, start covering the screen
+      if (noScale > 8) {
+        noBtn.style.borderRadius = '0';
+        noBtn.style.position = 'fixed';
+        noBtn.style.inset = '0';
+        noBtn.style.width = '100vw';
+        noBtn.style.height = '100vh';
+        noBtn.style.transform = 'none';
+        noBtn.style.fontSize = '3rem';
+        noBtn.style.padding = '0';
+        noBtn.style.background = '#ffe4ee';
+      }
+    }
+
+    function pickNoText(s) {
+      if (s < 2)   return 'No 😢';
+      if (s < 3.5) return 'Really?? 😭';
+      if (s < 5)   return 'Are you sure?? 😱';
+      if (s < 7)   return 'THINK AGAIN!! 😤';
+      return 'PRESS YES!!! 💔';
+    }
+
+    function onYes() {
+      launchConfetti();
+      document.getElementById('yesScreen').classList.add('active');
+    }
+
+    function launchConfetti() {
+      const colors = ['#ff6b9d','#e63c6c','#ffb3cc','#ff85b3','#fff','#ffd6e7'];
+      for (let i = 0; i < 80; i++) {
+        const c = document.createElement('div');
+        c.classList.add('confetti-piece');
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.width  = (8 + Math.random() * 8) + 'px';
+        c.style.height = (8 + Math.random() * 8) + 'px';
+        c.style.animationDuration = (2 + Math.random() * 2) + 's';
+        c.style.animationDelay   = (Math.random() * 1.5) + 's';
+        document.body.appendChild(c);
+        c.addEventListener('animationend', () => c.remove());
+      }
+    }
+  </script>
+</body>
+</html>
